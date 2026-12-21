@@ -150,17 +150,17 @@ const P=[
  {t:'Robot mobile · STM32, FreeRTOS et ROS 2',w:'Projet d\'équipe · ENIB · 2026',img:'assets/robot.jpg',cap:'Le robot : Nucleo STM32, Raspberry Pi 4, caméra, capteurs IR et télémètre laser',
   d:"Un PC Linux commande et observe le robot, un Raspberry Pi 4 relaie les messages par micro-ROS et suit un objet de couleur à la caméra, une Nucleo STM32 lit les capteurs et asservit les deux moteurs sous FreeRTOS. Quatre modes : arrêt, manuel, aléatoire avec évitement d'obstacles, suivi d'objet.",
   tags:['STM32F411','FreeRTOS','micro-ROS','ROS 2','PyQt5','correcteur PI'],
-  me:["Asservissement de vitesse des moteurs : essai à l'échelon, identification du gain et de la constante de temps, réglage du correcteur PI","Organisation des tâches FreeRTOS et logique des modes","Mise en route de la chaîne PC, Raspberry Pi et STM32"],
+  me:["Asservissement de vitesse des moteurs : essai à l'échelon, identification du gain et de la constante de temps, réglage du correcteur PI","Tâches FreeRTOS, logique des modes de conduite et détection d'obstacles","Communication ROS 2 / micro-ROS entre STM32, Raspberry Pi et PC, et IHM de commande en PyQt"],
   k:[['5 ms','échantillonnage'],['4','modes de conduite'],['9','topics ROS 2']],repo:'robot-mobile-stm32-ros2'},
  {t:"Actionneur en alliage à mémoire de forme",w:'Projet d\'équipe · ENIB · soutenu le 16/12/2026',img:'assets/amf_ihm.gif',cap:"L'interface pendant un essai : position, consigne et commande en temps réel",
   d:"Une masse pend à un ressort en nickel-titane. Chauffé par le courant, il se contracte et la masse monte. Une carte KiCad mesure courant et tension, un MOSFET module la chauffe en PWM, et une STM32 place la masse à la hauteur voulue grâce à un télémètre laser.",
   tags:['STM32F411','KiCad','AD623','VL53L0X','PWM','Python'],
-  me:["Choix du correcteur : pourquoi un PI, et pas de terme dérivé","Définition des critères et prévision de l'erreur ε = u_m / Kp avant les essais","Gains de départ, puis comparaison avec les mesures : la loi en 1/Kp est confirmée"],
+  me:["Choix du correcteur : pourquoi un PI, et pas de terme dérivé","Définition des critères et prévision de l'erreur ε = u_m / Kp avant les essais","Gains de départ, puis comparaison avec les mesures : la loi en 1/Kp est confirmée","Participation à l'intégration et aux essais sur le banc"],
   k:[['0,5 mm','erreur statique'],['5,8 %','dépassement'],['21 s','temps de réponse']],repo:'actionneur-amf-asservissement'},
  {t:'Réseau de capteurs sur bus CAN',w:'Projet d\'équipe · ENIB · 2026',img:'assets/can_banc.jpg',cap:"Les trois cartes, l'anémomètre et l'IHM de supervision",
   d:"Trois Nucleo STM32F103 partagent un bus CAN à 500 kbit/s : vent et moteur Dynamixel, capteurs d'environnement, centrale inertielle. Une IHM Qt affiche toutes les mesures, une vue 3D de l'orientation, et commande le moteur.",
   tags:['STM32F103','CAN 2.0A','I²C','PySide6','OpenGL','PCAN-USB'],
-  me:["Carte des capteurs d'environnement : drivers I²C du LPS22HB, du HTS221 et du VL6180X","Envoi des mesures sur le bus et échange avec les deux autres cartes","Définition des interfaces communes entre les cartes : identifiants, formats, unités"],
+  me:["Carte des capteurs d'environnement : drivers I²C du LPS22HB, du HTS221 et du VL6180X","Communication sur le bus CAN : configuration à 500 kbit/s, filtres, trames entre les 3 cartes et le PC, contrat d'interface commun","Participation au développement et aux tests des cartes 1 et 3 (anémomètre, moteur Dynamixel, MPU9250)"],
   k:[['3','cartes sur le bus'],['500 kbit/s','débit CAN'],['5','trames CAN définies']],repo:'reseau-capteurs-can-stm32'}
 ];
 document.getElementById('cards').innerHTML=P.map(p=>`<article class="proj">
