@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silas Kuidjeu Tchoua · Portfolio</title>
+<meta name="claude:search" content="Portfolio d'un élève ingénieur en mécatronique et systèmes embarqués. On y parcourt trois projets détaillés (robot mobile ROS 2, actionneur à mémoire de forme, réseau de capteurs CAN), son parcours et ses outils. Page blanche et noire avec un accent vermillon, grandes photos de bancs d'essai, comme un CV en ligne.">
+<meta name="description" content="Élève ingénieur à l'ENIB, à la recherche d'un stage assistant ingénieur de 4 à 6 mois dès février 2027 en automatisme, électrotechnique, mécatronique et systèmes embarqués.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111111,#f3efec);--mut:light-dark(#5b5754,#b3aca7);--acc:#ff4a1c;--line:light-dark(#e6e2df,#2e2622);--soft:light-dark(#f6f3f1,#1c1512)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(34px,5vw,52px)}h3{font-size:clamp(26px,3vw,34px)}
+a{color:inherit}img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:2px solid var(--ink);font-weight:600;text-decoration:none}
+.btn.on{background:var(--acc);border-color:var(--acc);color:#fff}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;min-height:60px}
+nav b{font-family:"Sofia Sans Condensed",sans-serif;font-size:22px;margin-inline-end:auto}
+nav a{text-decoration:none;color:var(--mut);font-weight:500}nav a:hover{color:var(--ink)}
+</style>
+<nav><div class="wrap"><b>Silas Kuidjeu Tchoua</b><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#outils">Outils</a><a href="#contact">Contact</a></div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:min(86vh,760px)}
+.hero .txt{padding:clamp(32px,6vw,80px) clamp(16px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:22px;max-width:640px;margin-inline-start:auto}
+.hero h1{font-size:clamp(40px,5.2vw,70px);overflow-wrap:break-word}
+.hero h1 span{display:block;color:var(--acc)}
+.lead{font-size:19px;color:var(--mut);margin:0}
+.status{border-inline-start:4px solid var(--acc);padding:4px 0 4px 16px;margin:0;font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero figure{margin:0;background:var(--acc);display:flex;align-items:flex-end;justify-content:center;padding:clamp(20px,4vw,56px) clamp(16px,3vw,48px) 0;position:relative}
+.hero figure img{box-shadow:0 30px 60px rgb(0 0 0/.25);width:100%;max-width:620px}
+.hero figcaption{position:absolute;top:18px;right:22px;color:#fff;font-size:13px;opacity:.9}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.hero .txt{margin:0}}
+</style>
+<header class="hero">
+  <div class="txt">
+    <h1>Élève ingénieur mécatronicien.<span>Du code à ce qui bouge.</span></h1>
+    <p class="lead">En 4e année à l'ENIB, à Brest. De l'automate à la carte électronique, du correcteur PI au moteur qui tourne : j'aime les projets où le logiciel finit par agir sur le monde réel.</p>
+    <p class="status">Je cherche un <strong>stage assistant ingénieur de 4 à 6 mois à partir de février 2027</strong>, partout en France : automatisme, électrotechnique, mécatronique, systèmes embarqués.</p>
+    <div class="cta"><a class="btn on" href="#projets">Voir mes projets</a><a class="btn" href="https://www.linkedin.com/in/silas-kuidjeu-tchoua-488368387/">LinkedIn</a></div>
+  </div>
+  <figure><img src="assets/amf_banc.jpg" alt="Banc d'essai de l'actionneur à mémoire de forme et son interface" width="934" height="692"><figcaption>Banc de l'actionneur AMF en essai · ENIB</figcaption></figure>
+</header>
+
+<style>
+.figs{background:var(--ink);color:var(--bg)}
+.figs .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;padding-block:34px}
+.figs b{display:block;font-family:"Sofia Sans Condensed",sans-serif;font-size:44px;line-height:1;color:var(--acc)}
+.figs span{font-size:15px;opacity:.85}
+</style>
+<section class="figs" aria-label="Chiffres clés"><div class="wrap">
+  <div><b>0,5 mm</b><span>précision de position obtenue sur l'actionneur AMF avec mon réglage du PI</span></div>
+  <div><b>3 cartes</b><span>STM32 qui échangent leurs mesures sur un même bus CAN à 500 kbit/s</span></div>
+  <div><b>5 ms</b><span>période d'échantillonnage de l'asservissement des moteurs du robot</span></div>
+  <div><b>Prix spécial</b><span>des Technologies industrielles pour ma fraiseuse CNC (Cameroun)</span></div>
+</div></section>
+
+<style>
+#projets{padding-block:clamp(56px,8vw,100px)}
+.intro{max-width:720px;margin:0 0 48px}.intro p{color:var(--mut)}
+.proj{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:44px;border-top:1px solid var(--line)}
+.proj:nth-of-type(even) .pic{order:2}
+.pic{display:grid;gap:10px}.pic img{width:100%}.pic small{color:var(--mut);font-size:13px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.tags span{font-size:13px;padding:3px 10px;background:var(--soft);border:1px solid var(--line)}
+.role{background:var(--soft);padding:16px 18px;margin:16px 0;border-inline-start:4px solid var(--acc)}
+.role b{display:block;margin-bottom:4px}
+.role ul{margin:0;padding-inline-start:18px}
+.kpi{display:flex;flex-wrap:wrap;gap:24px;margin:14px 0}
+.kpi div{font-size:14px;color:var(--mut)}.kpi b{display:block;font-family:"Sofia Sans Condensed",sans-serif;font-size:32px;color:var(--ink);line-height:1.1}
+.go{font-weight:600;color:var(--acc)}
+@media(max-width:860px){.proj{grid-template-columns:1fr}.proj:nth-of-type(even) .pic{order:0}}
+</style>
+<section id="projets"><div class="wrap">
+  <div class="intro"><h2>Trois projets, de bout en bout</h2><p>Chacun a son dépôt GitHub avec le code, les schémas, les mesures et le détail de ce que j'ai fait moi-même. Pour chacun, je détaille ce que j'ai réalisé.</p></div>
+  <div id="cards"></div>
+</div></section>
+
+<style>
+.alt{background:var(--soft);padding-block:clamp(56px,8vw,100px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:36px}
+.card{background:var(--bg);border:1px solid var(--line);padding:22px}
+.card img{width:calc(100% + 44px);max-width:none;margin:-22px -22px 18px;aspect-ratio:4/3;object-fit:cover}
+.card i{font-style:normal;font-size:13px;color:var(--acc);font-weight:600}
+.card h3{font-size:24px;margin:6px 0 8px}.card p{margin:0;color:var(--mut);font-size:16px}
+</style>
+<section class="alt"><div class="wrap">
+  <h2>Avant et à côté</h2>
+  <div class="grid" id="others"></div>
+</div></section>
+
+<style>
+#parcours{padding-block:clamp(56px,8vw,100px)}
+.tl{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.tl time{font-weight:600;color:var(--acc)}
+.tl b{display:block;font-size:19px}.tl span{color:var(--mut)}
+@media(max-width:600px){.tl li{grid-template-columns:1fr;gap:4px}}
+</style>
+<section id="parcours"><div class="wrap">
+  <h2>De Douala à Brest</h2>
+  <ol class="tl" id="tl"></ol>
+</div></section>
+
+<style>
+#outils{background:var(--ink);color:var(--bg);padding-block:clamp(56px,8vw,100px)}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;margin-top:36px}
+.tools h3{font-size:24px;color:var(--acc);margin-bottom:8px}
+.tools p{margin:0;opacity:.88}
+</style>
+<section id="outils"><div class="wrap">
+  <h2>Mes outils</h2>
+  <div class="tools" id="tools"></div>
+</div></section>
+
+<style>
+#contact{padding-block:clamp(56px,8vw,100px)}
+#contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
+#contact p{color:var(--mut)}
+.links{display:grid;gap:12px}.links a,.links span{font-size:19px;font-weight:600}
+footer{border-top:1px solid var(--line);padding:22px 0;font-size:14px;color:var(--mut)}
+@media(max-width:760px){#contact .wrap{grid-template-columns:1fr}}
+</style>
+<section id="contact"><div class="wrap">
+  <div><h2>Un stage à partir de février 2027 ?</h2><p>Je suis mobile partout en France. Chargé de communication de l'association étudiante CPBA, bénévole à Cop1 et au Secours populaire : j'aime autant travailler en équipe que mettre les mains dans un banc d'essai.</p></div>
+  <div class="links"><a href="https://www.linkedin.com/in/silas-kuidjeu-tchoua-488368387/">LinkedIn · Silas Kuidjeu Tchoua</a><span>kuidjeutchoua2006@gmail.com</span><a href="https://github.com/Silas-leclerc">GitHub · Silas-leclerc</a></div>
+</div></section>
+<footer><div class="wrap">© 2026 Silas Kuidjeu Tchoua · Brest</div></footer>
+
+<script>
+{
+const gh='https://github.com/Silas-leclerc/';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=[
+ {t:'Robot mobile · STM32, FreeRTOS et ROS 2',w:'Projet d\'équipe · ENIB · 2026',img:'assets/robot.jpg',cap:'Le robot : Nucleo STM32, Raspberry Pi 4, caméra, capteurs IR et télémètre laser',
+  d:"Un PC Linux commande et observe le robot, un Raspberry Pi 4 relaie les messages par micro-ROS et suit un objet de couleur à la caméra, une Nucleo STM32 lit les capteurs et asservit les deux moteurs sous FreeRTOS. Quatre modes : arrêt, manuel, aléatoire avec évitement d'obstacles, suivi d'objet.",
+  tags:['STM32F411','FreeRTOS','micro-ROS','ROS 2','PyQt5','correcteur PI'],
+  me:["Asservissement de vitesse des moteurs : essai à l'échelon, identification du gain et de la constante de temps, réglage du correcteur PI","Organisation des tâches FreeRTOS et logique des modes","Mise en route de la chaîne PC, Raspberry Pi et STM32"],
+  k:[['5 ms','échantillonnage'],['4','modes de conduite'],['9','topics ROS 2']],repo:'robot-mobile-stm32-ros2'},
+ {t:"Actionneur en alliage à mémoire de forme",w:'Projet d\'équipe · ENIB · soutenu le 16/12/2026',img:'assets/amf_ihm.gif',cap:"L'interface pendant un essai : position, consigne et commande en temps réel",
+  d:"Une masse pend à un ressort en nickel-titane. Chauffé par le courant, il se contracte et la masse monte. Une carte KiCad mesure courant et tension, un MOSFET module la chauffe en PWM, et une STM32 place la masse à la hauteur voulue grâce à un télémètre laser.",
+  tags:['STM32F411','KiCad','AD623','VL53L0X','PWM','Python'],
+  me:["Choix du correcteur : pourquoi un PI, et pas de terme dérivé","Définition des critères et prévision de l'erreur ε = u_m / Kp avant les essais","Gains de départ, puis comparaison avec les mesures : la loi en 1/Kp est confirmée"],
+  k:[['0,5 mm','erreur statique'],['5,8 %','dépassement'],['21 s','temps de réponse']],repo:'actionneur-amf-asservissement'},
+ {t:'Réseau de capteurs sur bus CAN',w:'Projet d\'équipe · ENIB · 2026',img:'assets/can_banc.jpg',cap:"Les trois cartes, l'anémomètre et l'IHM de supervision",
+  d:"Trois Nucleo STM32F103 partagent un bus CAN à 500 kbit/s : vent et moteur Dynamixel, capteurs d'environnement, centrale inertielle. Une IHM Qt affiche toutes les mesures, une vue 3D de l'orientation, et commande le moteur.",
+  tags:['STM32F103','CAN 2.0A','I²C','PySide6','OpenGL','PCAN-USB'],
+  me:["Carte des capteurs d'environnement : drivers I²C du LPS22HB, du HTS221 et du VL6180X","Envoi des mesures sur le bus et échange avec les deux autres cartes","Définition des interfaces communes entre les cartes : identifiants, formats, unités"],
+  k:[['3','cartes sur le bus'],['500 kbit/s','débit CAN'],['5','trames CAN définies']],repo:'reseau-capteurs-can-stm32'}
+];
+document.getElementById('cards').innerHTML=P.map(p=>`<article class="proj">
+ <div class="pic"><img src="${p.img}" alt="${esc(p.t)}"><small>${esc(p.cap)}</small></div>
+ <div><h3>${esc(p.t)}</h3><div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+ <p style="color:var(--mut);margin:0 0 4px;font-size:15px">${esc(p.w)}</p><p>${esc(p.d)}</p>
+ <div class="kpi">${p.k.map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join('')}</div>
+ <div class="role"><b>Ce que j'ai réalisé</b><ul>${p.me.map(m=>`<li>${esc(m)}</li>`).join('')}</ul></div>
+ <a class="go" href="${gh+p.repo}">Code, schémas et mesures sur GitHub →</a></div></article>`).join('');
+const O=[
+ ['IUT de Douala · 2024','Fraiseuse CNC 3 axes','assets/cnc.jpg',"Conception mécanique, intégration électronique et commande par automate Siemens S7-200 en ladder. Prix spécial des Technologies industrielles aux Journées Technologiques Nationales."],
+ ['IUT de Douala · 2024-2025','Mini-chaîne de conditionnement d\u2019eau','assets/eau.jpg',"Ligne automatisée pilotée sous TIA Portal et supervisée depuis un PC par une interface que nous avons développée."],
+ ['Orange Digital Center · 2025','Prototype de prothèse de main','assets/prothese.jpg',"Cohorte Makers : plusieurs semaines de conception 2D et 3D, d'électronique et de prototypage."],
+ ['ENIB · 2026','Station de mesure sans fil','',"Capteur AHT20 sur STM32, transmission par UART et ZigBee, interface Python en temps réel avec historique SQLite."],
+ ['ENIB · en cours','Amplification optique EDFA','',"Projet de spécialité : étude de faisabilité d'un banc à 1550 nm pour la détection acoustique distribuée, traitement du signal sous MATLAB et Python."]
+];
+document.getElementById('others').innerHTML=O.map(([a,b,im,c])=>`<div class="card">${im?`<img src="${im}" alt="${esc(b)}">`:''}<i>${esc(a)}</i><h3>${esc(b)}</h3><p>${esc(c)}</p></div>`).join('');
+const T=[
+ ['Depuis 2025','Élève ingénieur généraliste, ENIB (Brest)','Cycle ingénieur, actuellement en 4e année'],
+ ['Févr. – mai 2025','Cohorte Makers, Orange Digital Center (Cameroun)','Prototypage d\u2019une prothèse de main'],
+ ['Sept. 2024 – avr. 2025','Technicien commande numérique, CNC Design Yassa','Travail en atelier sur machines à commande numérique (Cameroun)'],
+ ['Déc. 2023 – mars 2024','Stage électricité et maintenance, 2ES SARL','Installations photovoltaïques, groupes électrogènes, dimensionnement'],
+ ['2022 – 2025','Bachelor Génie électrique et informatique industrielle, IUT de Douala','Mention Très bien'],
+ ['Avant','Baccalauréat technique en électrotechnique','Là où tout a commencé']
+];
+document.getElementById('tl').innerHTML=T.map(([a,b,c])=>`<li><time>${esc(a)}</time><div><b>${esc(b)}</b><span>${esc(c)}</span></div></li>`).join('');
+const L=[
+ ['Automatisme','TIA Portal, Siemens S7-200, ladder, supervision'],
+ ['Systèmes embarqués','C, STM32 (HAL, CubeIDE), FreeRTOS, CAN, I²C, UART, PWM'],
+ ['Électronique','KiCad, instrumentation, électronique de puissance (hacheurs, onduleurs)'],
+ ['Automatique','Identification, correcteurs P, PI, PID, MATLAB et Simulink'],
+ ['Logiciel','Python (Qt, Tkinter, Matplotlib), ROS 2, micro-ROS'],
+ ['Mécanique','SolidWorks, Fusion 360, G-code, usinage CNC']
+];
+document.getElementById('tools').innerHTML=L.map(([a,b])=>`<div><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
