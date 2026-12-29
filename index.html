@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Silas Kuidjeu Tchoua · Portfolio</title>
-<meta name="claude:search" content="Portfolio d'un élève ingénieur en mécatronique et systèmes embarqués. On y parcourt quatre projets détaillés (robot mobile ROS 2, actionneur à mémoire de forme, réseau de capteurs CAN, convoyeur de tri), son parcours et ses outils. Page blanche et noire avec un accent vermillon, grandes photos de bancs d'essai, comme un CV en ligne.">
 <meta name="description" content="Élève ingénieur à l'ENIB, à la recherche d'un stage assistant ingénieur de 4 à 6 mois dès février 2027 en automatisme, électrotechnique, mécatronique et systèmes embarqués.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -87,7 +86,7 @@ nav a{text-decoration:none;color:var(--mut);font-weight:500}nav a:hover{color:va
 @media(max-width:860px){.proj{grid-template-columns:1fr}.proj:nth-of-type(even) .pic{order:0}}
 </style>
 <section id="projets"><div class="wrap">
-  <div class="intro"><h2>Quatre projets, de bout en bout</h2><p>Trois projets d'équipe sur matériel réel, avec le détail de ce que j'y ai réalisé, et un projet personnel d'automatisme en simulation. Chacun a son dépôt GitHub.</p></div>
+  <div class="intro"><h2>Cinq projets, de bout en bout</h2><p>Trois projets d'équipe sur matériel réel, avec le détail de ce que j'y ai réalisé, et deux projets personnels d'automatisme en simulation. Chacun a son dépôt GitHub.</p></div>
   <div id="cards"></div>
 </div></section>
 
@@ -166,7 +165,12 @@ const P=[
   d:"Un tapis transporte trois types de colis. Une cellule les identifie, un codeur suit leur position et deux vérins les poussent dans le bon bac. Après un arrêt d'urgence, chaque colis garde sa position et le tri reprend sans erreur. Tout est simulé, sans automate ni machine réels.",
   tags:['OpenPLC','ST','Ladder','GRAFCET','Supervision web'],
   rt:'Points clés',me:["Suivi des colis au codeur, indépendant des arrêts du tapis","Modes production, vidange, manuel et défaut, arrêt automatique sur bac plein","Cinq alarmes mémorisées avec acquittement, sécurités en ladder","Analyse fonctionnelle et cahier de recette"],
-  k:[['12','essais de recette conformes'],['5','alarmes'],['20 ms','temps de cycle']],repo:'convoyeur-tri',demo:'convoyeur/',lien:'Code, essais et documentation sur GitHub →'}
+  k:[['12','essais de recette conformes'],['5','alarmes'],['20 ms','temps de cycle']],repo:'convoyeur-tri',demo:'convoyeur/',lien:'Code, essais et documentation sur GitHub →'},
+ {t:'Banc de simulation d\'un treuil à variateur',w:'Projet personnel · simulation sur PC · décembre 2026',img:'assets/treuil.gif',cap:"La résistance de freinage est coupée en descente : le bus dépasse 750 V et l'automate arrête la charge",
+  d:"Un modèle Python reproduit un treuil de 1 000 kg et son variateur de 15 kW : bus continu, inertie, courant, échauffement des IGBT. Le programme automate gère la séquence et les sécurités, et le banc lui injecte des défauts. Le programme est compilé sous TwinCAT 3 ; les essais tournent pour l'instant en simulation locale.",
+  tags:['TwinCAT 3','ST','Python','pytest','Variateur','Bus continu'],
+  rt:'Points clés',me:["Trois défauts injectés : surtension du bus, ouverture du disjoncteur HTA, perte de refroidissement","Précharge du bus, magnétisation du moteur avant le desserrage du frein","Défauts mémorisés, acquittement refusé tant que la cause est présente","Essais automatisés avec pytest, contrôlés par des erreurs volontaires"],
+  k:[['10','essais des sécurités conformes'],['3','défauts injectés'],['10 ms','temps de cycle']],repo:'banc-treuil-variateur',demo:'assets/treuil.mp4',dl:'Voir la vidéo (55 s) →',lien:'Code, essais et documentation sur GitHub →'}
 ];
 document.getElementById('cards').innerHTML=P.map(p=>`<article class="proj">
  <div class="pic"><img src="${p.img}" alt="${esc(p.t)}"><small>${esc(p.cap)}</small></div>
@@ -174,7 +178,7 @@ document.getElementById('cards').innerHTML=P.map(p=>`<article class="proj">
  <p style="color:var(--mut);margin:0 0 4px;font-size:15px">${esc(p.w)}</p><p>${esc(p.d)}</p>
  <div class="kpi">${p.k.map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join('')}</div>
  <div class="role"><b>${esc(p.rt||"Ce que j'ai réalisé")}</b><ul>${p.me.map(m=>`<li>${esc(m)}</li>`).join('')}</ul></div>
- <p style="display:flex;flex-wrap:wrap;gap:8px 24px;margin:0">${p.demo?`<a class="go" href="${p.demo}">Essayer la démonstration →</a>`:''}<a class="go" href="${gh+p.repo}">${p.lien||'Code, schémas et mesures sur GitHub →'}</a></p></div></article>`).join('');
+ <p style="display:flex;flex-wrap:wrap;gap:8px 24px;margin:0">${p.demo?`<a class="go" href="${p.demo}">${p.dl||'Essayer la démonstration →'}</a>`:''}<a class="go" href="${gh+p.repo}">${p.lien||'Code, schémas et mesures sur GitHub →'}</a></p></div></article>`).join('');
 const O=[
  ['IUT de Douala · 2024','Fraiseuse CNC 3 axes','assets/cnc.jpg',"Conception mécanique, intégration électronique et commande par automate Siemens S7-200 en ladder. Prix spécial des Technologies industrielles aux Journées Technologiques Nationales."],
  ['IUT de Douala · 2024-2025','Mini-chaîne de conditionnement d\u2019eau','assets/eau.jpg',"Ligne automatisée pilotée sous TIA Portal et supervisée depuis un PC par une interface que nous avons développée."],
@@ -193,7 +197,7 @@ const T=[
 ];
 document.getElementById('tl').innerHTML=T.map(([a,b,c])=>`<li><time>${esc(a)}</time><div><b>${esc(b)}</b><span>${esc(c)}</span></div></li>`).join('');
 const L=[
- ['Automatisme','TIA Portal, Siemens S7-200, OpenPLC, ladder, ST, GRAFCET, supervision'],
+ ['Automatisme','TIA Portal, Siemens S7-200, TwinCAT 3, OpenPLC, ladder, ST, GRAFCET, supervision'],
  ['Systèmes embarqués','C, STM32 (HAL, CubeIDE), FreeRTOS, CAN, I²C, UART, PWM'],
  ['Électronique','KiCad, instrumentation, électronique de puissance (hacheurs, onduleurs)'],
  ['Automatique','Identification, correcteurs P, PI, PID, MATLAB et Simulink'],
